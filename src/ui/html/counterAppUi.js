@@ -2,7 +2,7 @@ import counterAppTemplate from "./template.html?raw";
 import {text, button, animationFrame} from "./utils.js";
 import {eventSource, attachConsumer} from "../../functional.js";
 
-export const counterAppUi = () => {
+export const counterAppUi = (counterApp) => {
     document.querySelector('#app').innerHTML = counterAppTemplate;
 
     const increment = button('#increment'),
@@ -18,9 +18,9 @@ export const counterAppUi = () => {
             state.counter > 0 ? decrement.enable() : decrement.disable();
         };
 
-    return appConfig => ({
-        ...appConfig,
+    return {
+        ...counterApp,
         updateTriggers,
-        update: attachConsumer(appConfig.update, render)
-    });
+        update: attachConsumer(counterApp.update, render)
+    };
 }

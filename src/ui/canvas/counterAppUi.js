@@ -2,7 +2,7 @@ import counterAppTemplate from "./template.html?raw";
 import {animationFrame, button, text} from "./utils.js";
 import {eventSource, attachConsumer} from "../../functional.js";
 
-export const counterAppUi = () => {
+export const counterAppUi = (counterApp) => {
     document.querySelector('#app').innerHTML = counterAppTemplate;
     const canvas = document.getElementById("counter-app-display");
     const ctx = canvas.getContext("2d");
@@ -44,9 +44,9 @@ export const counterAppUi = () => {
         decrement.render();
     };
 
-    return appConfig => ({
-        ...appConfig,
+    return {
+        ...counterApp,
         updateTriggers,
-        update: attachConsumer(appConfig.update, render)
-    });
+        update: attachConsumer(counterApp.update, render)
+    };
 }
