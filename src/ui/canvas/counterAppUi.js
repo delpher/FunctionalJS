@@ -2,9 +2,9 @@ import counterAppTemplate from "./template.html?raw";
 import {animationFrame, button, text} from "./utils.js";
 import {eventSource, attachConsumer} from "../../functional.js";
 
-export const counterAppUi = (counterApp) => {
-    document.querySelector('#app').innerHTML = counterAppTemplate;
-    const canvas = document.getElementById("counter-app-display");
+export const counterAppUi = (target, counterApp) => {
+    target.innerHTML = counterAppTemplate;
+    const canvas = target.querySelector("#counter-app-display");
     const ctx = canvas.getContext("2d");
 
     ctx.font = "16px Tahoma, Geneva, Verdana, sans-serif";

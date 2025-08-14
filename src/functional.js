@@ -25,5 +25,5 @@ export function runApplication(appConfig) {
     };
 
     root.advance({action: 'start'});
-    appConfig.updateTriggers.forEach(e => e(root));
+    (appConfig.updateTriggers ?? []).forEach(e => e(root));
 }

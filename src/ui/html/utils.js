@@ -1,11 +1,11 @@
-export function text(selector) {
+export function text(target, selector) {
     return {
-        setText: text => document.querySelector(selector).innerText = text
+        setText: text => target.querySelector(selector).innerText = text
     };
 }
 
-export function button(selector) {
-    const button= document.querySelector(selector);
+export function button(target, selector) {
+    const button= target.querySelector(selector);
     return {
         click: handler => button.addEventListener('click', handler),
         enable: () => button.disabled = false,
